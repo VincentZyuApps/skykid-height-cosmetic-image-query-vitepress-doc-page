@@ -4,7 +4,7 @@ layout: home
 hero:
   name: 光遇身高与装扮
   text: 浏览器本地解析与在线文档
-  tagline: 离线链接 · 二维码识别 · 本地 LZ4 解码 · 纯浏览器计算身高与装扮
+  tagline: '离线链接识别 · 离线二维码识别<br>本地 LZ4 解码 · 纯浏览器计算身高与装扮'
   image:
     light: /logo.png
     dark: /logo.png
