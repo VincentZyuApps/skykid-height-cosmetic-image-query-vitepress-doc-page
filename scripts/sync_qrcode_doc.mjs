@@ -33,20 +33,20 @@ title: 二维码批量解析脚本
 
 脚本顶部已使用 PEP 723 内联元数据声明依赖，\`uv run\` 会自动创建临时环境并安装依赖，无需手动执行 \`pip install\` 或创建虚拟环境。
 
-安装 \`uv\` 后，在仓库根目录执行：
+安装 \`uv\` 后，可以先 \`git clone\` 整个源码仓库，也可以直接去 [GitHub](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page/blob/main/test/%E5%9B%BD%E6%9C%8D%E8%B4%A6%E5%8F%B7/qrcode/scripts/decode_qrcode.py) 或 [Gitee](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page/blob/main/test/%E5%9B%BD%E6%9C%8D%E8%B4%A6%E5%8F%B7/qrcode/scripts/decode_qrcode.py) 查看并下载 \`decode_qrcode.py\` 脚本：
 
 \`\`\`bash
-uv run test/国服账号/qrcode/scripts/decode_qrcode.py --path "<二维码图片或目录的绝对路径>"
+# 克隆整个仓库（GitHub 或 Gitee 任选其一）
+git clone https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page.git
+# git clone https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page.git
 \`\`\`
 
-Windows PowerShell 示例（请替换为你的真实绝对路径）：
+先 \`cd\` 到脚本所在目录，然后运行：
 
-\`\`\`powershell
-# 批量识别目录
-uv run .\\test\\国服账号\\qrcode\\scripts\\decode_qrcode.py --path "G:\\path\\to\\qrcode\\images"
+\`\`\`bash
+cd skykid-height-cosmetic-image-query-vitepress-doc-page/test/国服账号/qrcode/scripts
 
-# 只识别单张图片
-uv run .\\test\\国服账号\\qrcode\\scripts\\decode_qrcode.py --path "G:\\path\\to\\qrcode.png"
+uv run ./decode_qrcode.py --path "<二维码图片或目录的绝对路径>"
 \`\`\`
 
 > 首次运行会自动下载 \`pillow\` 与 \`zxing-cpp\`。如果本地网络访问 PyPI 较慢，可临时为当前终端设置 \`HTTP_PROXY\` / \`HTTPS_PROXY\` 后重试。
