@@ -57,8 +57,17 @@ export default defineConfig({
       { text: '🔍 身高装扮查询', link: '/docs/query' },
       { text: '📱 获取二维码教程', link: '/docs/tutorial' },
       { text: '📖 API 文档', link: '/docs/api' },
+      { text: '🌌 生态项目', link: '/docs/ecosystem' },
       { text: '🤖 Koishi 插件', link: '/docs/koishi-plugin' },
       { text: '💬 QQ 群', link: '/docs/qq-group' },
+      {
+        text: '⭐ GitHub 仓库',
+        link: 'https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page',
+      },
+      {
+        text: '👤 作者主页',
+        link: 'https://github.com/VincentZyu233',
+      },
     ],
     socialLinks: [
       {

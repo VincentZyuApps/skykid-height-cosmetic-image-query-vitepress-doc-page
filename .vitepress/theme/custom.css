@@ -66,6 +66,33 @@
   --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(143, 164, 255, 0.35) 50%, rgba(91, 224, 239, 0.35) 50%);
 }
 
+/* ===== 顶部导航 ===== */
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+  padding: 0 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1439px) {
+  .VPNavBar .VPNavBarTitle .title {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .VPNavBar .content-body .VPNavBarMenu {
+    display: none;
+  }
+
+  .VPNavBar .content-body .hamburger {
+    display: flex;
+  }
+
+  .VPNav .VPNavScreen {
+    display: block;
+  }
+}
+
 /* ===== 首页 ===== */
 .VPHome .VPHero .VPButton {
   transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
