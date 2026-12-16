@@ -228,6 +228,7 @@ onBeforeUnmount(() => {
 }
 
 .hero-logo-trigger {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -240,12 +241,29 @@ onBeforeUnmount(() => {
   touch-action: manipulation;
 }
 
+.hero-logo-trigger::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  z-index: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(107, 137, 255, 0.46) 0%, rgba(134, 172, 255, 0.34) 34%, rgba(255, 214, 138, 0.38) 58%, rgba(255, 214, 138, 0) 76%),
+    radial-gradient(circle at 50% 60%, rgba(78, 205, 224, 0.28) 0%, rgba(78, 205, 224, 0) 66%);
+  filter: blur(10px);
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+
+
 .hero-logo-trigger:focus-visible {
   outline: 3px solid var(--vp-c-brand-1);
   outline-offset: 4px;
 }
 
 :deep(.hero-logo-img) {
+  position: relative;
+  z-index: 1;
   width: 192px;
   height: 192px;
   object-fit: contain;
@@ -254,7 +272,7 @@ onBeforeUnmount(() => {
   transition:
     transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
     filter 0.3s ease;
-  filter: drop-shadow(0 8px 18px rgba(23, 32, 68, 0.18));
+  filter: drop-shadow(0 8px 18px rgba(23, 32, 68, 0.18)) drop-shadow(0 0 14px rgba(255, 214, 120, 0.32));
   will-change: transform;
 }
 
@@ -273,9 +291,13 @@ onBeforeUnmount(() => {
 }
 
 @media (hover: hover) {
+  .hero-logo-trigger:hover::before {
+    transform: scale(1.08);
+  }
+
   .hero-logo-trigger:hover :deep(.hero-logo-img) {
     transform: scale(1.06) rotate(-4deg);
-    filter: drop-shadow(0 12px 24px rgba(79, 110, 247, 0.32));
+    filter: drop-shadow(0 12px 24px rgba(79, 110, 247, 0.32)) drop-shadow(0 0 20px rgba(255, 214, 120, 0.46));
   }
 }
 
@@ -373,11 +395,16 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-logo-trigger::before {
+    transition: none;
+  }
+
   :deep(.hero-logo-img) {
     transition: none !important;
     filter: none;
   }
 
+  .hero-logo-trigger:hover::before,
   .hero-logo-trigger:hover :deep(.hero-logo-img),
   .hero-logo-trigger:active :deep(.hero-logo-img),
   .hero-logo-trigger.is-bouncing :deep(.hero-logo-img) {
