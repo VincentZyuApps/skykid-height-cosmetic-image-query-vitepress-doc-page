@@ -4,10 +4,10 @@
 
 | 项目 | 作用 | 仓库 |
 | :--- | :--- | :--- |
-| 🌌 **FastAPI 出图服务** | 提供身高装扮出图、装扮缩略图与名称解析 API | [![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white&style=flat-square)](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api) / [![Gitee](https://img.shields.io/badge/Gitee-C71D23?logo=gitee&logoColor=white&style=flat-square)](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-draw-api) |
-| 🔭 **WinUI & WebUI 模型查看器** | 桌面端与网页端的角色模型 / 装扮预览工具 | [![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white&style=flat-square)](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui) / [![Gitee](https://img.shields.io/badge/Gitee-C71D23?logo=gitee&logoColor=white&style=flat-square)](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui) |
-| 🤖 **Koishi 插件** | 在 QQ 机器人中查询身高与装扮 | [![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white&style=flat-square)](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query) / [![Gitee](https://img.shields.io/badge/Gitee-C71D23?logo=gitee&logoColor=white&style=flat-square)](https://gitee.com/vincent-zyu/koishi-plugin-skykid-height-cosmetic-query) |
-| 📚 **VitePress 文档页** | 本站：离线扫码解析、教程与 API 文档 | [![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white&style=flat-square)](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page) / [![Gitee](https://img.shields.io/badge/Gitee-C71D23?logo=gitee&logoColor=white&style=flat-square)](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page) |
+| 🌌 **FastAPI 出图服务** | 提供身高装扮出图、装扮缩略图与名称解析 API | [GitHub](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api) / [Gitee](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-draw-api) |
+| 🔭 **WinUI & WebUI 模型查看器** | 桌面端与网页端的角色模型 / 装扮预览工具 | [GitHub](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui) / [Gitee](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui) |
+| 🤖 **Koishi 插件** | 在 QQ 机器人中查询身高与装扮 | [GitHub](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query) / [Gitee](https://gitee.com/vincent-zyu/koishi-plugin-skykid-height-cosmetic-query) |
+| 📚 **VitePress 文档页** | 本站：离线扫码解析、教程与 API 文档 | [GitHub](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page) / [Gitee](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page) |
 
 ## 🌌 FastAPI 出图服务
 
