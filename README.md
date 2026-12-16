@@ -9,8 +9,8 @@
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vuedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-%3E%3D18-339933?logo=nodedotjs&logoColor=white)
-![jsQR](https://img.shields.io/badge/jsQR-1.4-4f6ef7)
-![LZ4](https://img.shields.io/badge/LZ4-浏览器本地解压-15a6b8)
+![jsQR](https://img.shields.io/badge/jsQR-1.4-4f6ef7?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGg4djhIMHpNMiAydjRoNFYyek0yIDRoNHYySDJ6TTE2IDBoOHY4aC04ek0xOCAydjRoNFYyek0xOCA0aDR2MmgtNHpNMCAxNmg4djhIMHpNMiAxOHY0aDR2LTR6TTIgMjBoNHYySDJ6TTEyIDJoMnYyaC0yek0xNCA0aDJ2MmgtMnpNMTIgNmgydjJoLTJ6TTE2IDhoMnYyaC0yek04IDEyaDJ2Mkg4ek0xMiAxMmgydjJoLTJ6TTE2IDEyaDJ2MmgtMnpNMjAgMTJoMnYyaC0yek04IDE2aDJ2Mkg4ek0xMiAxNmgydjJoLTJ6TTE2IDE2aDJ2MmgtMnpNMjAgMTZoMnYyaC0yek04IDIwaDJ2Mkg4ek0xMiAyMGgydjJoLTJ6TTE2IDIwaDJ2MmgtMnpNMjAgMjBoMnYyaC0yeiIvPjwvc3ZnPg%3D%3D&logoColor=white)
+![LZ4](https://img.shields.io/badge/LZ4-浏览器本地解压-15a6b8?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEzIDIgNCAxNGg2bC0xIDggOS0xMmgtNmwxLTh6Ii8%2BPC9zdmc%2B&logoColor=white)
 
 VitePress 交互式文档站：光遇离线扫码链接 / 二维码本地解析，支持身高与体型计算、装扮展示、可选 API 装扮图标，以及三种结果风格即时切换。
 
