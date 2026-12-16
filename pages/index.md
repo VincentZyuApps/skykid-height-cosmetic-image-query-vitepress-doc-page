@@ -14,6 +14,9 @@ hero:
       text: 🔍 开始解析
       link: /docs/query
     - theme: alt
+      text: 📱 获取二维码教程
+      link: /docs/tutorial
+    - theme: alt
       text: 📖 API 文档
       link: /docs/api
     - theme: alt
