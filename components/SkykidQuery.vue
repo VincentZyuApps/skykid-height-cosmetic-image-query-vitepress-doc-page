@@ -31,9 +31,18 @@ interface RecentSkykidEntry {
 
 const RECENT_KEY = 'skykid:recent:offline:v1'
 const STYLE_KEY = 'skykid:result:style'
+const API_LOGOS_KEY = 'skykid:api-logos'
 
 const input = ref('')
-const apiLogos = ref(false)
+const savedApiLogos = typeof localStorage !== 'undefined' ? localStorage.getItem(API_LOGOS_KEY) : null
+const apiLogos = ref(savedApiLogos === '1' || savedApiLogos === 'true')
+watch(apiLogos, (v) => {
+  try {
+    localStorage.setItem(API_LOGOS_KEY, v ? '1' : '0')
+  } catch {
+    /* ignore */
+  }
+})
 const line = ref<Line>('direct')
 const loading = ref(false)
 const error = ref('')
