@@ -5,8 +5,10 @@
   "type": "module",
   "packageManager": "yarn@4.5.3",
   "scripts": {
-    "dev": "vitepress dev . --port 61216",
-    "build": "vitepress build .",
+    "sync:qrcode-doc": "node scripts/sync_qrcode_doc.mjs",
+    "test:qrcode-doc": "node scripts/sync_qrcode_doc.mjs --check",
+    "dev": "node scripts/sync_qrcode_doc.mjs && vitepress dev . --port 61216",
+    "build": "node scripts/sync_qrcode_doc.mjs && vitepress build .",
     "preview": "vitepress preview . --port 61216"
   },
   "dependencies": {

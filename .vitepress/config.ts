@@ -53,20 +53,27 @@ export default defineConfig({
       alt: '光遇身高与装扮查询',
     },
     nav: [
-      { text: '🏠 首页', link: '/' },
-      { text: '🔍 身高装扮查询', link: '/docs/query' },
-      { text: '📱 获取二维码教程', link: '/docs/tutorial' },
-      { text: '📖 API 文档', link: '/docs/api' },
-      { text: '🌌 生态项目', link: '/docs/ecosystem' },
-      { text: '🤖 Koishi 插件', link: '/docs/koishi-plugin' },
-      { text: '💬 QQ 群', link: '/docs/qq-group' },
       {
-        text: '⭐ GitHub 仓库',
-        link: 'https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page',
+        text: '🛠️ 在线查询工具',
+        items: [
+          { text: '🔍 身高装扮查询', link: '/docs/query' },
+          { text: '🐍 二维码批量解析脚本', link: '/docs/qrcode-script' },
+          { text: '📱 获取外观二维码教程', link: '/docs/tutorial' },
+        ],
       },
       {
-        text: '👤 作者主页',
-        link: 'https://github.com/VincentZyu233',
+        text: '📚 开发与生态',
+        items: [
+          { text: '📖 API 接口文档', link: '/docs/api' },
+          { text: '🌌 生态项目', link: '/docs/ecosystem' },
+          { text: '🤖 Koishi 插件手册', link: '/docs/koishi-plugin' },
+        ],
+      },
+      {
+        text: '💬 交流反馈',
+        items: [
+          { text: '👥 QQ 群', link: '/docs/qq-group' },
+        ],
       },
     ],
     socialLinks: [
@@ -89,6 +96,7 @@ export default defineConfig({
           text: '🛠️ 在线查询工具',
           items: [
             { text: '🔍 身高装扮查询', link: '/docs/query' },
+            { text: '🐍 二维码批量解析脚本', link: '/docs/qrcode-script' },
             { text: '📱 获取外观二维码教程', link: '/docs/tutorial' },
           ],
         },

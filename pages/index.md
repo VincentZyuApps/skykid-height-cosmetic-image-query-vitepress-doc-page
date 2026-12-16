@@ -11,19 +11,26 @@ hero:
     alt: 光遇身高与装扮查询 logo
   actions:
     - theme: brand
-      text: 🔍 开始解析
+      text: 🔍 身高装扮查询
       link: /docs/query
     - theme: alt
-      text: 📱 获取二维码教程
+      text: 🐍 二维码批量解析脚本
+      link: /docs/qrcode-script
+    - theme: alt
+      text: 📱 获取外观二维码教程
       link: /docs/tutorial
     - theme: alt
-      text: 📖 API 文档
+      text: 📖 API 接口文档
       link: /docs/api
     - theme: alt
-      text: 🤖 Koishi 插件
+      text: 🌌 生态项目
+      link: /docs/ecosystem
+    - theme: alt
+      text: 🤖 Koishi 插件手册
       link: /docs/koishi-plugin
     - theme: alt
-      text: 💬 QQ 群
+      text: 👥 QQ 群
+      link: /docs/qq-group
 
 features:
   - title: 🔒 纯浏览器本地解析
