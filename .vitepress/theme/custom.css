@@ -234,6 +234,14 @@
   box-sizing: border-box;
 }
 
+.skykid-textarea::placeholder {
+  font-family: 'HarmonyOS Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  color: var(--vp-c-text-3);
+  opacity: 1;
+}
+
 .skykid-textarea:focus {
   border-color: var(--vp-c-brand-1);
   box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
