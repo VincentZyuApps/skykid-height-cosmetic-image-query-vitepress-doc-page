@@ -16,22 +16,42 @@ const heroAlt = computed(() => {
 
 const menuItems = [
   {
-    label: 'GitHub · Koishi 插件仓库',
+    label: 'GitHub · FastAPI 项目',
+    sub: '出图与查询 API 源码',
+    href: 'https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api',
+  },
+  {
+    label: 'Gitee · FastAPI 项目',
+    sub: '出图与查询 API 国内镜像',
+    href: 'https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-draw-api',
+  },
+  {
+    label: 'GitHub · WinUI & WebUI 项目',
+    sub: '模型查看器源码与更新',
+    href: 'https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui',
+  },
+  {
+    label: 'Gitee · WinUI & WebUI 项目',
+    sub: '模型查看器国内镜像',
+    href: 'https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui',
+  },
+  {
+    label: 'GitHub · Koishi 插件',
     sub: '插件源码与更新',
     href: 'https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query',
   },
   {
-    label: 'Gitee · Koishi 插件仓库',
+    label: 'Gitee · Koishi 插件',
     sub: '国内镜像仓库',
     href: 'https://gitee.com/vincent-zyu/koishi-plugin-skykid-height-cosmetic-query',
   },
   {
-    label: 'GitHub · 在线页面前端仓库',
+    label: 'GitHub · VitePress 文档页',
     sub: '文档站源码与更新',
     href: 'https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page',
   },
   {
-    label: 'Gitee · 在线页面前端仓库',
+    label: 'Gitee · VitePress 文档页',
     sub: '文档站国内镜像',
     href: 'https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page',
   },
@@ -51,6 +71,7 @@ const menuOpen = ref(false)
 const triggerRef = ref<HTMLButtonElement | null>(null)
 const menuRef = ref<HTMLElement | null>(null)
 const menuPos = ref({ top: 0, left: 0 })
+const menuMaxHeight = ref<number | null>(null)
 
 const clickTimes: number[] = []
 let bounceTimer: number | undefined
@@ -63,24 +84,28 @@ function prefersReducedMotion() {
   )
 }
 
-function updateMenuPos(estWidth = 232, estHeight = 320) {
+function updateMenuPos(estWidth = 264, estHeight = 460) {
   const trigger = triggerRef.value
   if (!trigger || typeof window === 'undefined') return
   const rect = trigger.getBoundingClientRect()
-  const menuWidth = menuRef.value?.offsetWidth || estWidth
-  const menuHeight = menuRef.value?.offsetHeight || estHeight
+  const menu = menuRef.value
+  const menuWidth = menu?.offsetWidth || estWidth
+  const menuHeight = menu?.scrollHeight || estHeight
   const gap = 10
   const margin = 8
-  let top = rect.bottom + gap
-  if (top + menuHeight > window.innerHeight - margin && rect.top - gap - menuHeight >= margin) {
-    top = rect.top - gap - menuHeight
-  }
+  const below = Math.max(0, window.innerHeight - rect.bottom - gap - margin)
+  const above = Math.max(0, rect.top - gap - margin)
+  const placeBelow = below >= Math.min(menuHeight, above)
+  const available = placeBelow ? below : above
+  const height = Math.min(menuHeight, available)
+  const top = placeBelow ? rect.bottom + gap : rect.top - gap - height
   const half = menuWidth / 2
   const left = Math.min(
     Math.max(rect.left + rect.width / 2, half + margin),
     window.innerWidth - half - margin,
   )
   menuPos.value = { top, left }
+  menuMaxHeight.value = available
 }
 
 function playBounce() {
@@ -195,7 +220,11 @@ onBeforeUnmount(() => {
           class="hero-logo-menu"
           role="menu"
           aria-label="彩蛋菜单"
-          :style="{ top: menuPos.top + 'px', left: menuPos.left + 'px' }"
+          :style="{
+            top: menuPos.top + 'px',
+            left: menuPos.left + 'px',
+            maxHeight: menuMaxHeight === null ? undefined : menuMaxHeight + 'px',
+          }"
           @click.stop
         >
           <p class="hero-logo-menu-title">🎉 彩蛋解锁</p>
@@ -332,20 +361,31 @@ onBeforeUnmount(() => {
   z-index: 9999;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  min-width: 232px;
-  padding: 8px;
+  gap: 2px;
+  width: 264px;
+  max-width: calc(100vw - 16px);
+  padding: 0 6px 6px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 14px;
   background: var(--vp-c-bg-elv);
   box-shadow: 0 16px 36px -12px rgba(23, 32, 68, 0.35);
   transform: translateX(-50%);
   text-align: left;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--vp-c-divider) transparent;
 }
 
 .hero-logo-menu-title {
-  margin: 0;
-  padding: 4px 10px 6px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex-shrink: 0;
+  margin: 0 -6px 2px;
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-elv);
   font-size: 12px;
   font-weight: 700;
   color: var(--vp-c-text-3);
@@ -353,10 +393,11 @@ onBeforeUnmount(() => {
 
 .hero-logo-menu-item {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: 1px;
+  padding: 6px 8px;
+  border-radius: 8px;
   color: var(--vp-c-text-1);
   text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -374,12 +415,14 @@ onBeforeUnmount(() => {
 }
 
 .item-main {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
+  line-height: 1.35;
 }
 
 .item-sub {
-  font-size: 11px;
+  font-size: 10px;
+  line-height: 1.3;
   color: var(--vp-c-text-3);
 }
 
