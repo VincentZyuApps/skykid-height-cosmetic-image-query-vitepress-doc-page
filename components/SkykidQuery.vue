@@ -39,6 +39,7 @@ const RECENT_KEY = 'skykid:recent:offline:v1'
 const STYLE_KEY = 'skykid:result:style'
 const API_LOGOS_KEY = 'skykid:api-logos'
 const LINE_KEY = 'skykid:api-line'
+const MAX_QR_IMAGE_BYTES = 20 * 1024 * 1024
 
 const input = ref('')
 const savedApiLogos = typeof localStorage !== 'undefined' ? localStorage.getItem(API_LOGOS_KEY) : null
@@ -69,6 +70,7 @@ const namesError = ref('')
 let namesRequestId = 0
 const recent = ref<RecentSkykidEntry[]>([])
 const qrPreview = ref('')
+const fileInputRef = ref<HTMLInputElement | null>(null)
 const resultRef = ref<HTMLElement | null>(null)
 
 watch([apiLogos, line, profile], () => {
@@ -199,6 +201,7 @@ function parseInput(raw?: string) {
 }
 
 async function handleQrBlob(blob: Blob, sourceLabel: string) {
+  if (loading.value) return
   error.value = ''
   hint.value = ''
   loading.value = true
@@ -257,6 +260,32 @@ async function pasteQrFromClipboard() {
   }
 }
 
+function pickQrImage() {
+  if (loading.value) return
+  fileInputRef.value?.click()
+}
+
+function onQrFileChange(e: Event) {
+  const inputEl = e.target as HTMLInputElement
+  const file = inputEl.files?.[0]
+  inputEl.value = ''
+  if (!file || loading.value) return
+  const looksLikeImage =
+    file.type.startsWith('image/') ||
+    /\.(png|jpe?g|webp|gif|bmp|avif|heic|heif)$/i.test(file.name)
+  if (!looksLikeImage) {
+    error.value = '请选择二维码图片文件（PNG / JPG / WebP 等）'
+    hint.value = ''
+    return
+  }
+  if (file.size > MAX_QR_IMAGE_BYTES) {
+    error.value = '图片文件过大，请选择 20 MB 以内的二维码截图'
+    hint.value = ''
+    return
+  }
+  void handleQrBlob(file, '所选图片')
+}
+
 function onDrop(e: DragEvent) {
   const file = Array.from(e.dataTransfer?.files || []).find((f) => f.type.startsWith('image/'))
   if (file) handleQrBlob(file, '拖拽图片')
@@ -287,6 +316,7 @@ function clearAll() {
   error.value = ''
   hint.value = ''
   setQrPreview('')
+  if (fileInputRef.value) fileInputRef.value.value = ''
 }
 </script>
 
@@ -313,7 +343,7 @@ function clearAll() {
         class="skykid-textarea"
         rows="4"
         spellcheck="false"
-        placeholder="粘贴 https://sky.thatg.co/o=... 离线扫码链接，或直接把二维码图片粘贴到这里（Ctrl+V）"
+        placeholder="粘贴 https://sky.thatg.co/o=... 离线扫码链接，或选择 / 粘贴 / 拖入二维码图片"
         @paste="onTextareaPaste"
         @keydown.ctrl.enter.prevent="parseInput()"
         @keydown.meta.enter.prevent="parseInput()"
@@ -323,6 +353,9 @@ function clearAll() {
           <span v-if="loading" class="loading-spinner" aria-hidden="true"></span>
           {{ loading ? '解析中…' : '🔍 本地解析' }}
         </button>
+        <button type="button" class="pick-qr-btn" :disabled="loading" @click="pickQrImage">
+          🖼️ 选择二维码图片
+        </button>
         <button type="button" class="paste-qr-btn" :disabled="loading" @click="pasteQrFromClipboard">
           📋 粘贴二维码图片
         </button>
@@ -330,9 +363,19 @@ function clearAll() {
           清空
         </button>
       </div>
+      <input
+        ref="fileInputRef"
+        class="qr-file-input"
+        type="file"
+        accept="image/*"
+        tabindex="-1"
+        aria-hidden="true"
+        :disabled="loading"
+        @change="onQrFileChange"
+      />
       <div class="skykid-paste-row">
         <div v-if="qrPreview" class="qr-preview">
-          <img :src="qrPreview" alt="已粘贴的二维码预览" />
+          <img :src="qrPreview" alt="已选择的二维码预览" />
           <span>已接收二维码图片（仅本地识别）</span>
         </div>
       </div>

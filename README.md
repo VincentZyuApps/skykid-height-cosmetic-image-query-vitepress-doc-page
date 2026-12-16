@@ -21,6 +21,7 @@ VitePress 交互式文档站：光遇离线扫码链接 / 二维码本地解析�
 
 - 🌐 **线上文档站 (GitHub Pages)**: [https://vincentzyuapps.github.io/skykid-height-cosmetic-image-query-vitepress-doc-page/](https://vincentzyuapps.github.io/skykid-height-cosmetic-image-query-vitepress-doc-page/)
 - 📦 **配套 Koishi 插件**: [koishi-plugin-skykid-height-cosmetic-query](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query)
+- 🖼️ **手机相册 / 本地文件选择**: 支持直接选择本地二维码截图，同时保留粘贴链接、剪贴板图片与拖拽图片输入。
 - 🔒 **默认纯浏览器本地解析**: API 开关默认关闭，二维码识别、Base64URL 解码、LZ4 解压与身高计算全部在本地完成，不上传二维码或链接。
 - 🎨 **三种结果风格**: 内置 `VitePress` / `LXGW` / `Apple` 风格即时切换，可选从公开出图 API 加载装扮图标。
 

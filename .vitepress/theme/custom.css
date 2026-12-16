@@ -255,6 +255,7 @@
 }
 
 .query-btn,
+.pick-qr-btn,
 .paste-qr-btn,
 .ghost-btn {
   display: inline-flex;
@@ -276,8 +277,16 @@
 }
 
 .query-btn:hover:not(:disabled),
+.pick-qr-btn:hover:not(:disabled),
 .paste-qr-btn:hover:not(:disabled) {
   transform: translateY(-1px);
+}
+
+.pick-qr-btn {
+  border: 1px solid var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
 }
 
 .paste-qr-btn {
@@ -293,11 +302,24 @@
   color: var(--vp-c-text-2);
 }
 
+.query-btn:focus-visible,
+.pick-qr-btn:focus-visible,
+.paste-qr-btn:focus-visible,
+.ghost-btn:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
 .query-btn:disabled,
+.pick-qr-btn:disabled,
 .paste-qr-btn:disabled,
 .ghost-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+.qr-file-input {
+  display: none;
 }
 
 .skykid-paste-row {
@@ -1138,6 +1160,7 @@
   .VPHome .VPHero .VPButton,
   .VPHome .VPHomeFeatures .VPFeature,
   .query-btn,
+  .pick-qr-btn,
   .paste-qr-btn,
   .api-switch-track,
   .api-switch-thumb {
