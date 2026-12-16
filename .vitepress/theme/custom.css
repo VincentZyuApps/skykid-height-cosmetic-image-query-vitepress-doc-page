@@ -109,23 +109,7 @@
 }
 
 .VPHome .VPHero .actions {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  justify-content: center;
-}
-
-.VPHome .VPHero .action {
-  display: flex;
-}
-
-.VPHome .VPHero .action .VPButton {
-  width: 100%;
-}
-
-@media (min-width: 960px) {
-  .VPHome .VPHero.has-image .actions {
-    justify-content: flex-start;
-  }
+  max-width: 600px;
 }
 
 @media (max-width: 639px) {
