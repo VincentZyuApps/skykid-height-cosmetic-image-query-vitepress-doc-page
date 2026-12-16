@@ -17,15 +17,23 @@ title: 二维码批量解析脚本
 
 脚本顶部已使用 PEP 723 内联元数据声明依赖，`uv run` 会自动创建临时环境并安装依赖，无需手动执行 `pip install` 或创建虚拟环境。
 
-安装 `uv` 后，可以先 `git clone` 整个源码仓库，也可以直接去 [GitHub](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page/blob/main/test/%E5%9B%BD%E6%9C%8D%E8%B4%A6%E5%8F%B7/qrcode/scripts/decode_qrcode.py) 或 [Gitee](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page/blob/main/test/%E5%9B%BD%E6%9C%8D%E8%B4%A6%E5%8F%B7/qrcode/scripts/decode_qrcode.py) 查看并下载 `decode_qrcode.py` 脚本：
+获取脚本有三种方式，任选其一：
 
-```bash
-# 克隆整个仓库（GitHub 或 Gitee 任选其一）
-git clone https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page.git
-# git clone https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page.git
-```
+1. **git clone 整个源码仓库**：
 
-先 `cd` 到脚本所在目录，然后运行：
+   ```bash
+   git clone https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page.git
+   # 或 Gitee 镜像
+   git clone https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page.git
+   ```
+
+2. **直接去 GitHub 或 Gitee 查看并下载脚本**：[GitHub](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page/blob/main/test/%E5%9B%BD%E6%9C%8D%E8%B4%A6%E5%8F%B7/qrcode/scripts/decode_qrcode.py) / [Gitee](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page/blob/main/test/%E5%9B%BD%E6%9C%8D%E8%B4%A6%E5%8F%B7/qrcode/scripts/decode_qrcode.py)。
+
+3. **直接复制下方完整脚本，在本地创建文件**：复制「📄 完整脚本源码」中的内容并保存为 `decode_qrcode.py`。
+
+安装 `uv`：可参考 [uv 官方安装文档](https://docs.astral.sh/uv/getting-started/installation/)，国内网络环境也可以使用 [Gitee 安装脚本镜像](https://gitee.com/wangnov/uv-custom/releases/tag/0.10.10)（`wangnov/uv-custom` `0.10.10`）。
+
+先 `cd` 到脚本所在目录（例如克隆仓库后），然后运行：
 
 ```bash
 cd skykid-height-cosmetic-image-query-vitepress-doc-page/test/国服账号/qrcode/scripts
