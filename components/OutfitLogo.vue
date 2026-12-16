@@ -24,7 +24,11 @@ const src = computed(() => cosmeticIconUrl(props.slot, props.id, props.line, pro
 </script>
 
 <template>
-  <span class="outfit-logo" :class="{ 'is-loading': !loaded, 'is-failed': failed }">
+  <span
+    class="outfit-logo"
+    :class="{ 'is-loading': !loaded && !failed, 'is-loaded': loaded, 'is-failed': failed }"
+  >
+    <span v-if="!loaded && !failed" class="logo-loader" aria-hidden="true"></span>
     <img
       v-if="!failed"
       :src="src"
