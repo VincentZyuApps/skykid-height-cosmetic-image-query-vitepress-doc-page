@@ -1,8 +1,8 @@
 # 📖 光遇身高与装扮出图 API
 
 > **服务接口地址：**
-> - **生产主线（推荐 / Cloudflare 保护）**：`https://cf-skykid-cosmetic-height-image.vincentzyu233.cn`
-> - **国内备用（直连低延迟）**：`https://skykid-cosmetic-height-image.vincentzyu233.cn`
+> - **生产主线（推荐 / Cloudflare 保护）**：`https://cf-skykid-height-cosmetic-image.vincentzyu233.cn`
+> - **国内备用（直连低延迟）**：`https://skykid-height-cosmetic-image.vincentzyu233.cn`
 >
 > 公网客户端只能获取最终渲染图片与公开解析结果，不提供原始素材访问。
 
@@ -29,7 +29,7 @@ GET /img/render
 
 ```bash
 curl -s -o render.jpg -w '%{http_code} %{content_type} %{size_download}\n' \
-  "https://cf-skykid-cosmetic-height-image.vincentzyu233.cn/img/render?bg_x=1920&bg_y=1080&currentHeight_txt=7.00000&scale_txt=1.23456&height_txt=0.5&minHeight_txt=0.2&maxHeight_txt=1.0"
+  "https://cf-skykid-height-cosmetic-image.vincentzyu233.cn/img/render?bg_x=1920&bg_y=1080&currentHeight_txt=7.00000&scale_txt=1.23456&height_txt=0.5&minHeight_txt=0.2&maxHeight_txt=1.0"
 ```
 
 **返回：** `200`，`image/jpeg` 二进制图片。
@@ -50,7 +50,7 @@ GET /img/cosmetic/{item}/{outfit_id}?size=small
 
 ```bash
 curl -s -o icon.png -w '%{http_code} %{content_type} %{size_download}\n' \
-  "https://cf-skykid-cosmetic-height-image.vincentzyu233.cn/img/cosmetic/body/772190650?size=small"
+  "https://cf-skykid-height-cosmetic-image.vincentzyu233.cn/img/cosmetic/body/772190650?size=small"
 ```
 
 **返回：** `200`，`image/png` 透明底缩略图。
@@ -67,7 +67,7 @@ Content-Type: application/json
 **请求示例：**
 
 ```bash
-curl -s -X POST "https://cf-skykid-cosmetic-height-image.vincentzyu233.cn/api/v1/resolve-outfits" \
+curl -s -X POST "https://cf-skykid-height-cosmetic-image.vincentzyu233.cn/api/v1/resolve-outfits" \
   -H "Content-Type: application/json" \
   -d '{"items":{"body":"772190650"}}'
 ```
@@ -101,7 +101,7 @@ GET /
 ```python
 import requests
 
-base = "https://cf-skykid-cosmetic-height-image.vincentzyu233.cn"
+base = "https://cf-skykid-height-cosmetic-image.vincentzyu233.cn"
 params = {
     "bg_x": 1920,
     "bg_y": 1080,
@@ -129,7 +129,7 @@ print(resolved.json())
 ### 🟨 Node.js JavaScript
 
 ```javascript
-const base = 'https://cf-skykid-cosmetic-height-image.vincentzyu233.cn'
+const base = 'https://cf-skykid-height-cosmetic-image.vincentzyu233.cn'
 const params = new URLSearchParams({
   bg_x: '1920',
   bg_y: '1080',
@@ -157,7 +157,7 @@ console.log(await resolved.json())
 ### 🌐 Linux Bash cURL
 
 ```bash
-base="https://cf-skykid-cosmetic-height-image.vincentzyu233.cn"
+base="https://cf-skykid-height-cosmetic-image.vincentzyu233.cn"
 
 curl -s -o render.jpg -w '%{http_code} %{content_type} %{size_download}\n' \
   "$base/img/render?bg_x=1920&bg_y=1080&currentHeight_txt=7.00000&scale_txt=1.23456&height_txt=0.5&minHeight_txt=0.2&maxHeight_txt=1.0"
@@ -171,7 +171,7 @@ curl -s -X POST "$base/api/v1/resolve-outfits" \
 ### 🪟 Windows PowerShell cURL（`curl.exe`）
 
 ```powershell
-$base = "https://cf-skykid-cosmetic-height-image.vincentzyu233.cn"
+$base = "https://cf-skykid-height-cosmetic-image.vincentzyu233.cn"
 
 curl.exe -s -o render.jpg -w "%{http_code} %{content_type} %{size_download}`n" "$base/img/render?bg_x=1920&bg_y=1080&currentHeight_txt=7.00000&scale_txt=1.23456&height_txt=0.5&minHeight_txt=0.2&maxHeight_txt=1.0"
 curl.exe -s -o icon.png -w "%{http_code} %{content_type} %{size_download}`n" "$base/img/cosmetic/body/772190650?size=small"
@@ -181,7 +181,7 @@ curl.exe -s -X POST "$base/api/v1/resolve-outfits" -H "Content-Type: application
 ### 🪟 Windows CMD cURL（`curl.exe`）
 
 ```cmd
-set "base=https://cf-skykid-cosmetic-height-image.vincentzyu233.cn"
+set "base=https://cf-skykid-height-cosmetic-image.vincentzyu233.cn"
 
 curl.exe -s -o render.jpg "%base%/img/render?bg_x=1920&bg_y=1080&currentHeight_txt=7.00000&scale_txt=1.23456&height_txt=0.5&minHeight_txt=0.2&maxHeight_txt=1.0"
 curl.exe -s -o icon.png "%base%/img/cosmetic/body/772190650?size=small"
@@ -191,7 +191,7 @@ curl.exe -s -X POST "%base%/api/v1/resolve-outfits" -H "Content-Type: applicatio
 ### 🪟 Windows PowerShell 原生 Cmdlet
 
 ```powershell
-$base = "https://cf-skykid-cosmetic-height-image.vincentzyu233.cn"
+$base = "https://cf-skykid-height-cosmetic-image.vincentzyu233.cn"
 
 $render = Invoke-WebRequest "$base/img/render?bg_x=1920&bg_y=1080&currentHeight_txt=7.00000&scale_txt=1.23456&height_txt=0.5&minHeight_txt=0.2&maxHeight_txt=1.0" -OutFile render.jpg -PassThru -UseBasicParsing
 "$($render.StatusCode) $($render.Headers['Content-Type'])"
