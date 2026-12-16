@@ -1,0 +1,16 @@
+# 将所有 Markdown 文件（含根目录、pages 目录及子目录）纳入 GitHub 语言统计
+*.md linguist-detectable=true
+*.md linguist-documentation=false
+*.md linguist-language=Markdown
+
+pages/**/*.md linguist-detectable=true
+pages/**/*.md linguist-documentation=false
+pages/**/*.md linguist-language=Markdown
+
+pages/*.md linguist-detectable=true
+pages/*.md linguist-documentation=false
+pages/*.md linguist-language=Markdown
+
+README.md linguist-detectable=true
+README.md linguist-documentation=false
+README.md linguist-language=Markdown
