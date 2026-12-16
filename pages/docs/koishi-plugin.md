@@ -13,7 +13,7 @@
   <a href="https://forum.koishi.xyz/t/topic/13891" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Koishi%20Forum-13891-5546A3?style=flat-square" alt="Koishi Forum" /></a>
 </div>
 
-## 功能特性
+## ✨ 功能特性
 
 - 🔗 **离线扫码链接解析**：识别 `https://sky.thatg.co/o=...`，本地 Base64URL 解码 + LZ4 解压，不消耗好友码。
 - 📷 **二维码图片识别**：直接发送游戏内“线下活动外观二维码”截图，自动识别其中的离线链接。
@@ -27,7 +27,7 @@
 请优先使用**离线扫码链接或二维码图片**，本地解析不依赖外部查询接口，也不会消耗好友码。
 :::
 
-## 安装
+## 📦 安装
 
 在 Koishi 控制台「插件市场」或「依赖管理」搜索安装：
 
@@ -37,7 +37,7 @@ yarn add koishi-plugin-skykid-height-cosmetic-query
 
 > 如果使用 Koishi 插件市场或 WebUI，也可直接搜索 `skykid-height-cosmetic-query` 安装。
 
-## 指令一览
+## 📜 指令一览
 
 默认前缀为 `测身高`，默认前缀别名包括 `查询光崽身高装扮`、`查询光崽身高`、`查询光崽装扮`、`查询身高`、`查询装扮`。
 
@@ -53,7 +53,7 @@ yarn add koishi-plugin-skykid-height-cosmetic-query
 | `测身高.md-style 【链接/二维码】` | QQ 官方 Bot Markdown 格式风格 |
 | `测身高.md-table 【链接/二维码】` | QQ 官方 Bot Markdown 表格 |
 
-## 简单使用
+## 🚀 简单使用
 
 ```text
 测身高.pptr https://sky.thatg.co/o=...
@@ -62,7 +62,7 @@ yarn add koishi-plugin-skykid-height-cosmetic-query
 
 也可以直接发送二维码截图，或先发送指令等待机器人提示后再发送链接/图片。
 
-### 测试模式
+### 🧪 测试模式
 
 所有查询命令支持 `--dry` / `--dryrun`，不请求后端，仅使用假数据测试文字或图片样式：
 
@@ -90,19 +90,19 @@ yarn add koishi-plugin-skykid-height-cosmetic-query
 
 ## 🖼️ 效果预览
 
-### 外部 Pillow 后端出图（`.api`）
+### 🎨 外部 Pillow 后端出图（`.api`）
 
 <img src="https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query@main/docs/images/preview/live/preview.live.api.png" width="600" alt="API 出图预览">
 
-### Puppeteer 浏览器截图出图（`.pptr`）
+### 🖥️ Puppeteer 浏览器截图出图（`.pptr`）
 
 <img src="https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query@main/docs/images/preview/live/preview.live.pptr.png" width="600" alt="Puppeteer 出图预览">
 
-### 纯文本输出（`.text`）
+### 📄 纯文本输出（`.text`）
 
 <img src="https://cdn.jsdelivr.net/gh/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query@main/docs/images/preview/live/preview.live.text.png" width="500" alt="纯文本预览">
 
-## 相关链接
+## 🔗 相关链接
 
 - [GitHub 仓库](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query)
 - [Gitee 仓库](https://gitee.com/vincent-zyu/koishi-plugin-skykid-height-cosmetic-query)

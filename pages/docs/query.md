@@ -17,7 +17,7 @@ import SkykidQuery from '../../components/SkykidQuery.vue'
   <SkykidQuery />
 </ClientOnly>
 
-## 使用说明
+## 📝 使用说明
 
 1. **纯本地解析（默认）**：顶部“API 装扮图标”开关默认关闭。此时二维码识别、Base64URL 解码、LZ4 解压、JSON 解析和身高计算全部在浏览器本地完成，不会上传图片或链接，也不会请求 API。
 2. **粘贴二维码图片**：可以直接复制游戏内二维码截图，在文本框中按 `Ctrl+V` / `⌘V` 粘贴，或点击 **📋 粘贴二维码图片** 按钮读取剪贴板图片。

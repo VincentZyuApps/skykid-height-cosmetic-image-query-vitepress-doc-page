@@ -6,13 +6,13 @@ title: QQ 交流群
 
 遇到解析问题、图标显示异常，或想反馈 Bug / 提出建议，欢迎加入交流群。
 
-## 群号
+## 🔢 群号
 
 **1085190201**
 
 也可以在群里直接艾特维护者 **@VincentZyu** 反馈。
 
-## 扫码加群
+## 📱 扫码加群
 
 <div class="qq-group-card">
   <img src="/qq-group-qrcode.jpg" alt="QQ 交流群二维码" />
