@@ -15,7 +15,7 @@ title: QQ 交流群
 ## 📱 扫码加群
 
 <div class="qq-group-card">
-  <img src="/qq-group-qrcode.jpg" alt="QQ 交流群二维码" />
+  <img src="/qq-group-qrcode.jpg" alt="QQ 交流群二维码" style="width: 100%; max-width: 360px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);" />
 </div>
 
 也可以点击链接直接申请加群：[点击加入 QQ 群 1085190201](https://qm.qq.com/q/ZN7fxZ3qCq)
