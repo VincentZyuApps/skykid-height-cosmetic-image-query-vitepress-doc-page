@@ -1,7 +1,11 @@
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 const base = '/skykid-height-cosmetic-image-query-vitepress-doc-page/'
+const repoRoot = fileURLToPath(new URL('..', import.meta.url))
+
+const buildTime = new Date()
 
 const buildStamp = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Shanghai',
@@ -12,9 +16,25 @@ const buildStamp = new Intl.DateTimeFormat('sv-SE', {
   minute: '2-digit',
   hour12: false,
 })
-  .format(new Date())
+  .format(buildTime)
   .replace(/[-:]/g, '')
   .replace(' ', '_')
+
+function readGitValue(args: string[]) {
+  try {
+    return execFileSync('git', ['-C', repoRoot, ...args], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch {
+    return ''
+  }
+}
+
+const lastCommitTime =
+  process.env.LAST_COMMIT_TIME?.trim() || readGitValue(['log', '-1', '--format=%cI'])
+const lastCommitSha =
+  process.env.LAST_COMMIT_SHA?.trim() || readGitValue(['rev-parse', '--short', 'HEAD'])
 
 export default defineConfig({
   srcDir: './pages',
@@ -92,6 +112,9 @@ export default defineConfig({
     },
     define: {
       __BUILD_STAMP__: JSON.stringify(buildStamp),
+      __BUILD_TIME__: JSON.stringify(buildTime.toISOString()),
+      __LAST_COMMIT_TIME__: JSON.stringify(lastCommitTime),
+      __LAST_COMMIT_SHA__: JSON.stringify(lastCommitSha),
     },
   },
 })
