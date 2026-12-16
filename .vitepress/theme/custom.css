@@ -1507,3 +1507,33 @@ html.dark .logo-link:hover::before {
     0 0 18px rgba(94, 128, 255, 0.56),
     inset 0 0 7px rgba(255, 255, 255, 0.18);
 }
+
+/* ===== 文档徽章行 ===== */
+.vp-doc .badge-row,
+.vp-doc p:has(img[src*="img.shields.io"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.vp-doc p:has(img[src*="img.shields.io"]) {
+  white-space: nowrap;
+}
+
+.vp-doc .badge-row {
+  margin: 8px 0;
+}
+
+.vp-doc .badge-row img,
+.vp-doc p:has(img[src*="img.shields.io"]) img {
+  display: inline-block;
+  margin: 0;
+}
+
+@media (min-width: 960px) {
+  .vp-doc .badge-row,
+  .vp-doc p:has(img[src*="img.shields.io"]) {
+    flex-wrap: nowrap;
+  }
+}
