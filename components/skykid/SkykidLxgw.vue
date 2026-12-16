@@ -7,6 +7,7 @@ defineProps<{
   profile: OfflineProfile
   showLogos: boolean
   line: Line
+  names: Record<string, string>
 }>()
 </script>
 
@@ -52,6 +53,7 @@ defineProps<{
         />
         <div class="sk-lxgw-outfit-info">
           <span class="sk-lxgw-label">{{ item.label }}</span>
+          <span v-if="names[item.slot]" class="sk-lxgw-name">{{ names[item.slot] }}</span>
           <span class="sk-lxgw-id">ID {{ item.id }}</span>
         </div>
       </div>

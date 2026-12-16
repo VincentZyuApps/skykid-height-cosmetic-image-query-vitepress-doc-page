@@ -702,10 +702,24 @@
   gap: 8px;
 }
 
+.sk-vp-outfit-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .sk-vp-slot {
   font-size: 14px;
   font-weight: 700;
   color: var(--vp-c-text-1);
+}
+
+.sk-vp-name {
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .sk-vp-id {
@@ -856,6 +870,13 @@
   font-size: 14px;
   font-weight: 800;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sk-lxgw-name {
+  color: #ffe7a3;
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .sk-lxgw-id {
@@ -1041,6 +1062,14 @@
   font-weight: 600;
 }
 
+.sk-apple-name {
+  margin-top: 2px;
+  color: #a5f3fc;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 .sk-apple-id {
   margin-top: 2px;
   color: rgba(255, 255, 255, 0.68);
@@ -1210,6 +1239,10 @@ html:not(.dark) .skykid-style-lxgw .sk-lxgw-label {
   text-shadow: none;
 }
 
+html:not(.dark) .skykid-style-lxgw .sk-lxgw-name {
+  color: #6b4fb3;
+}
+
 html:not(.dark) .skykid-style-lxgw .sk-lxgw-id {
   color: #646c98;
 }
@@ -1308,6 +1341,10 @@ html:not(.dark) .skykid-style-apple .outfit-logo {
 
 html:not(.dark) .skykid-style-apple .sk-apple-label {
   color: #172044;
+}
+
+html:not(.dark) .skykid-style-apple .sk-apple-name {
+  color: #4f46e5;
 }
 
 html:not(.dark) .skykid-style-apple .sk-apple-id {

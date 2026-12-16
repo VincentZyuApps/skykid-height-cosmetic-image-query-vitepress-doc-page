@@ -12,7 +12,7 @@ import {
   pushRecent,
   removeRecent,
 } from '../lib/recent'
-import type { Line, ResultStyle } from './api'
+import { LINES, type Line, type ResultStyle } from './api'
 import LineSwitch from './LineSwitch.vue'
 import StyleSwitcher from './StyleSwitcher.vue'
 import RecentQueries from './RecentQueries.vue'
@@ -27,6 +27,12 @@ interface RecentSkykidEntry {
   currentHeight: number
   outfitCount: number
   savedAt: number
+}
+
+interface ResolveOutfitsResponse {
+  code?: number
+  message?: string
+  data?: Record<string, string | null>
 }
 
 const RECENT_KEY = 'skykid:recent:offline:v1'
@@ -57,9 +63,62 @@ const loading = ref(false)
 const error = ref('')
 const hint = ref('')
 const profile = ref<OfflineProfile | null>(null)
+const cosmeticNames = ref<Record<string, string>>({})
+const namesLoading = ref(false)
+const namesError = ref('')
+let namesRequestId = 0
 const recent = ref<RecentSkykidEntry[]>([])
 const qrPreview = ref('')
 const resultRef = ref<HTMLElement | null>(null)
+
+watch([apiLogos, line, profile], () => {
+  namesRequestId += 1
+  const requestId = namesRequestId
+  cosmeticNames.value = {}
+  namesError.value = ''
+  if (!apiLogos.value || !profile.value) {
+    namesLoading.value = false
+    return
+  }
+  const currentProfile = profile.value
+  const items: Record<string, string> = {}
+  for (const outfit of currentProfile.outfits) {
+    if (outfit.id) items[outfit.slot] = outfit.id
+  }
+  if (!Object.keys(items).length) {
+    namesLoading.value = false
+    return
+  }
+  namesLoading.value = true
+  const currentLine = line.value
+  void (async () => {
+    try {
+      const response = await fetch(`${LINES[currentLine].base}/api/v1/resolve-outfits`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items }),
+      })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const payload = (await response.json()) as ResolveOutfitsResponse
+      if (requestId !== namesRequestId) return
+      if (payload.code !== 200 || !payload.data) throw new Error(payload.message || '名称解析失败')
+      const next: Record<string, string> = {}
+      for (const outfit of currentProfile.outfits) {
+        const raw = payload.data[outfit.slot]
+        if (typeof raw !== 'string') continue
+        const name = raw.trim()
+        if (name && name !== '【待标】') next[outfit.slot] = name
+      }
+      cosmeticNames.value = next
+    } catch (e: unknown) {
+      if (requestId !== namesRequestId) return
+      cosmeticNames.value = {}
+      namesError.value = e instanceof Error ? e.message : String(e)
+    } finally {
+      if (requestId === namesRequestId) namesLoading.value = false
+    }
+  })()
+})
 
 const savedStyle =
   typeof localStorage !== 'undefined' ? (localStorage.getItem(STYLE_KEY) as ResultStyle | null) : null
@@ -234,16 +293,16 @@ function clearAll() {
 <template>
   <div class="query-panel">
     <div class="skykid-toolbar">
-      <label class="api-switch" :title="apiLogos ? '开启：从公开 API 加载装扮图标' : '关闭：纯浏览器本地解析，不请求 API'">
+      <label class="api-switch" :title="apiLogos ? '开启：从公开 API 解析装扮中文名并加载装扮图标' : '关闭：纯浏览器本地解析，不请求 API'">
         <input v-model="apiLogos" type="checkbox" role="switch" :aria-checked="apiLogos" />
         <span class="api-switch-track" aria-hidden="true"><span class="api-switch-thumb"></span></span>
         <span class="api-switch-text">
-          <b>API 装扮图标</b>
-          <small>{{ apiLogos ? '已开启：额外从 API 加载装扮图标' : '已关闭：纯浏览器本地解析，不请求 API' }}</small>
+          <b>装扮名称图标 API 加强</b>
+          <small>{{ apiLogos ? '已开启：从 API 解析装扮中文名并加载图标' : '已关闭：纯浏览器本地解析，不请求 API' }}</small>
         </span>
       </label>
       <div v-if="apiLogos" class="api-line-wrap">
-        <span class="api-line-label">图标线路</span>
+        <span class="api-line-label">API 线路</span>
         <LineSwitch v-model="line" />
       </div>
     </div>
@@ -305,7 +364,7 @@ function clearAll() {
           <h2 class="result-title">🧚 光崽档案</h2>
           <p class="result-sub">
             离线数据 {{ profile.code }} · 装扮 {{ profile.outfits.length }} 件 ·
-            {{ apiLogos ? `API 装扮图标已开启（${line === 'cf' ? 'CF 线路' : '国内直连'}）` : '纯本地解析模式' }}
+            {{ apiLogos ? `API 名称与图标已开启（${line === 'cf' ? 'CF 线路' : '国内直连'}${namesLoading ? ' · 正在解析名称' : ''}）` : '纯本地解析模式' }}
           </p>
         </div>
         <div class="result-actions">
@@ -318,13 +377,14 @@ function clearAll() {
         :profile="profile"
         :show-logos="apiLogos"
         :line="line"
+        :names="cosmeticNames"
       />
 
       <p v-if="apiLogos" class="skykid-api-note">
-        装扮图标来自公开出图 API；如果图标加载失败会自动隐藏，不影响本地解析结果。
+        装扮图标与中文名来自公开出图 API{{ namesLoading ? '，正在解析装扮中文名…' : '' }}{{ namesError ? `，名称解析失败：${namesError}` : '' }}；如果加载失败会自动隐藏，不影响本地解析结果。
       </p>
       <p v-else class="skykid-local-note">
-        ✨ 当前为纯浏览器本地解析，未请求任何 API。打开顶部开关可额外加载装扮图标。
+        ✨ 当前为纯浏览器本地解析，未请求任何 API。打开顶部开关可额外加载装扮图标与中文名。
       </p>
     </section>
   </div>
