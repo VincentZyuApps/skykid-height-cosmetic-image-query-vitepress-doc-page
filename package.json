@@ -13,7 +13,8 @@
     "@luzixu/harmonyos-sans": "^0.1.2",
     "jsqr": "^1.4.0",
     "lxgw-wenkai-webfont": "^1.7.0",
-    "vue": "^3.5.13"
+    "vue": "^3.5.13",
+    "zxing-wasm": "^3.1.9"
   },
   "devDependencies": {
     "vitepress": "^1.6.4"

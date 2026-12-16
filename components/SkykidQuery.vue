@@ -128,13 +128,18 @@ async function handleQrBlob(blob: Blob, sourceLabel: string) {
   const previewUrl = URL.createObjectURL(blob)
   setQrPreview(previewUrl)
   try {
-    const qrText = await decodeQrFromBlob(blob)
+    const qrText = await decodeQrFromBlob(blob, {
+      onProgress(message) {
+        hint.value = message
+      },
+    })
     input.value = qrText
     hint.value = `已从${sourceLabel}识别二维码内容，正在本地解析…`
     loading.value = false
     parseInput(qrText)
     if (profile.value) hint.value = `已从${sourceLabel}识别二维码并在浏览器本地解析完成`
   } catch (e: unknown) {
+    hint.value = ''
     profile.value = null
     error.value = e instanceof Error ? e.message : String(e)
   } finally {
@@ -257,7 +262,7 @@ function clearAll() {
     </div>
 
     <p class="skykid-privacy-note">
-      🔒 关闭开关时不会发起任何网络请求：二维码识别、Base64URL 解码、LZ4 解压和身高计算全部在当前浏览器完成。
+      🔒 关闭开关时图片与链接不会上传：二维码识别、Base64URL 解码、LZ4 解压和身高计算全部在当前浏览器本地完成；复杂图片可能按需加载本站托管的识别组件，不会请求第三方或 API。
     </p>
 
     <RecentQueries
