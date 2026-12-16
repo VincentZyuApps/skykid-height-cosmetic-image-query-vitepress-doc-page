@@ -51,7 +51,7 @@ defineProps<{
           :slot="item.slot"
           :id="item.id"
           :line="line"
-          size="small"
+          size="large"
         />
         <span class="sk-apple-dot" aria-hidden="true"></span>
         <div class="sk-apple-info">

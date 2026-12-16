@@ -48,7 +48,7 @@ defineProps<{
             :slot="item.slot"
             :id="item.id"
             :line="line"
-            size="small"
+            size="large"
           />
           <span class="sk-vp-slot">{{ item.label }}</span>
         </div>
