@@ -87,6 +87,7 @@ export default defineConfig({
           text: '📚 开发与生态',
           items: [
             { text: '📖 API 接口文档', link: '/docs/api' },
+            { text: '🌌 生态项目', link: '/docs/ecosystem' },
             { text: '🤖 Koishi 插件手册', link: '/docs/koishi-plugin' },
           ],
         },

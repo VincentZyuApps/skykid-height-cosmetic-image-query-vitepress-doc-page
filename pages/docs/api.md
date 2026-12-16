@@ -6,6 +6,9 @@
 >
 > 公网客户端只能获取最终渲染图片与公开解析结果，不提供原始素材访问。
 
+> 💡 图方便可以直接调用作者的公开 API，建议走 CF 线路（有缓存）；有能力的话更建议自行部署 API 自用。
+> 上游项目源码、自行部署方式与配套工具见 [🌌 生态项目](/docs/ecosystem) 与 [FastAPI 项目仓库](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api)。
+
 ## 🔌 公开接口
 
 ### 🖼️ 1. 渲染身高装扮图片
@@ -230,3 +233,7 @@ SKYKID_API_BASE="http://192.168.31.37:60704" node docs/scripts/test-api.js
 ::: tip 安全边界
 公网只开放上述渲染与公开解析接口；背景、装扮原图、Logo 原图等受保护资源不提供对外访问，也不会在文档或页面中枚举。
 :::
+
+## 💬 问题反馈与贡献
+
+如果发现装扮中文翻译、Logo / 装扮图标显示不准确或错误，或新物品还没来得及更新，以及其他使用问题，欢迎提交 [Issue](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api/issues) 或 [Pull Request](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api/pulls)。
