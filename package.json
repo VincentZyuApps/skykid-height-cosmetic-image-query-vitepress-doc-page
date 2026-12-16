@@ -1,0 +1,21 @@
+{
+  "name": "skykid-height-cosmetic-image-query-vitepress-doc-page",
+  "private": true,
+  "version": "0.2.7-beta.11+20261216",
+  "type": "module",
+  "packageManager": "yarn@4.5.3",
+  "scripts": {
+    "dev": "vitepress dev . --port 61216",
+    "build": "vitepress build .",
+    "preview": "vitepress preview . --port 61216"
+  },
+  "dependencies": {
+    "@luzixu/harmonyos-sans": "^0.1.2",
+    "jsqr": "^1.4.0",
+    "lxgw-wenkai-webfont": "^1.7.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

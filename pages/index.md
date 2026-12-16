@@ -1,0 +1,34 @@
+---
+layout: home
+
+hero:
+  name: 光遇身高与装扮
+  text: 浏览器本地解析与在线文档
+  tagline: 离线链接 · 二维码识别 · 本地 LZ4 解码 · 纯浏览器计算身高与装扮
+  image:
+    light: /logo.png
+    dark: /logo.png
+    alt: 光遇身高与装扮查询 logo
+  actions:
+    - theme: brand
+      text: 🔍 开始解析
+      link: /docs/query
+    - theme: alt
+      text: 📖 API 文档
+      link: /docs/api
+    - theme: alt
+      text: 🤖 Koishi 插件
+      link: /docs/koishi-plugin
+    - theme: alt
+      text: 💬 QQ 群
+
+features:
+  - title: 🔒 纯浏览器本地解析
+    details: 默认关闭 API 开关时，二维码识别、Base64URL 解码、LZ4 解压和身高计算全部在当前浏览器完成，不上传二维码或链接。
+  - title: 📋 粘贴即解析
+    details: 同一个文本框支持粘贴离线链接或直接粘贴二维码图片，也提供“粘贴二维码图片”按钮一键读取剪贴板。
+  - title: 🖼️ API 装扮图标
+    details: 打开顶部开关后，额外从公开出图 API 加载装扮单品图标并显示，支持国内直连与 CF 双线路切换。
+  - title: 🎨 三种结果风格
+    details: 内置 VitePress、LXGW 文楷、Apple 极光玻璃三种结果卡片风格，可随时切换并记住偏好。
+---

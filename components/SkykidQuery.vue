@@ -1,0 +1,308 @@
+<script setup lang="ts">
+import { computed, markRaw, onMounted, ref, watch } from 'vue'
+import {
+  isSkyOfflineUrl,
+  parseSkyOfflineUrl,
+  type OfflineProfile,
+} from '../lib/offline/decoder'
+import { decodeQrFromBlob } from '../lib/qr'
+import {
+  clearRecent,
+  loadRecent,
+  pushRecent,
+  removeRecent,
+} from '../lib/recent'
+import type { Line, ResultStyle } from './api'
+import LineSwitch from './LineSwitch.vue'
+import StyleSwitcher from './StyleSwitcher.vue'
+import RecentQueries from './RecentQueries.vue'
+import SkykidVitepress from './skykid/SkykidVitepress.vue'
+import SkykidLxgw from './skykid/SkykidLxgw.vue'
+import SkykidApple from './skykid/SkykidApple.vue'
+
+interface RecentSkykidEntry {
+  id: string
+  input: string
+  code: string
+  currentHeight: number
+  outfitCount: number
+  savedAt: number
+}
+
+const RECENT_KEY = 'skykid:recent:offline:v1'
+const STYLE_KEY = 'skykid:result:style'
+
+const input = ref('')
+const apiLogos = ref(false)
+const line = ref<Line>('direct')
+const loading = ref(false)
+const error = ref('')
+const hint = ref('')
+const profile = ref<OfflineProfile | null>(null)
+const recent = ref<RecentSkykidEntry[]>([])
+const qrPreview = ref('')
+const resultRef = ref<HTMLElement | null>(null)
+
+const savedStyle =
+  typeof localStorage !== 'undefined' ? (localStorage.getItem(STYLE_KEY) as ResultStyle | null) : null
+const style = ref<ResultStyle>(
+  savedStyle === 'vitepress' || savedStyle === 'apple' || savedStyle === 'lxgw'
+    ? savedStyle
+    : 'lxgw',
+)
+watch(style, (v) => {
+  try {
+    localStorage.setItem(STYLE_KEY, v)
+  } catch {
+    /* ignore */
+  }
+})
+
+const styleComp = computed(() =>
+  markRaw(
+    style.value === 'lxgw'
+      ? SkykidLxgw
+      : style.value === 'apple'
+        ? SkykidApple
+        : SkykidVitepress,
+  ),
+)
+
+const recentItems = computed(() =>
+  recent.value.map((item) => ({
+    id: item.id,
+    title: item.code,
+    meta: `身高 ${item.currentHeight.toFixed(3)} · 装扮 ${item.outfitCount} 件`,
+    savedAt: item.savedAt,
+  })),
+)
+
+onMounted(() => {
+  recent.value = loadRecent<RecentSkykidEntry>(RECENT_KEY)
+})
+
+function setQrPreview(url: string) {
+  if (qrPreview.value) URL.revokeObjectURL(qrPreview.value)
+  qrPreview.value = url
+}
+
+function parseInput(raw?: string) {
+  const text = (raw ?? input.value).trim()
+  error.value = ''
+  hint.value = ''
+  profile.value = null
+  if (!text) {
+    error.value = '请输入离线扫码链接，或粘贴 / 上传二维码图片'
+    return
+  }
+  if (!isSkyOfflineUrl(text)) {
+    error.value = '仅支持 https://sky.thatg.co/o= 开头的离线扫码链接或对应的二维码图片，请确认内容完整'
+    return
+  }
+  loading.value = true
+  try {
+    const parsed = parseSkyOfflineUrl(text)
+    profile.value = parsed
+    const normalizedInput = `https://sky.thatg.co/o=${parsed.payload}`
+    input.value = normalizedInput
+    recent.value = pushRecent<RecentSkykidEntry>(RECENT_KEY, recent.value, {
+      id: parsed.payload.slice(0, 24),
+      input: normalizedInput,
+      code: parsed.code,
+      currentHeight: parsed.currentHeight,
+      outfitCount: parsed.outfits.length,
+      savedAt: Date.now(),
+    })
+    hint.value = '已在浏览器本地完成解析，数据未上传服务器'
+  } catch (e: unknown) {
+    error.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    loading.value = false
+  }
+}
+
+async function handleQrBlob(blob: Blob, sourceLabel: string) {
+  error.value = ''
+  hint.value = ''
+  loading.value = true
+  const previewUrl = URL.createObjectURL(blob)
+  setQrPreview(previewUrl)
+  try {
+    const qrText = await decodeQrFromBlob(blob)
+    input.value = qrText
+    hint.value = `已从${sourceLabel}识别二维码内容，正在本地解析…`
+    loading.value = false
+    parseInput(qrText)
+    if (profile.value) hint.value = `已从${sourceLabel}识别二维码并在浏览器本地解析完成`
+  } catch (e: unknown) {
+    profile.value = null
+    error.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    loading.value = false
+  }
+}
+
+function onTextareaPaste(e: ClipboardEvent) {
+  const clipboard = e.clipboardData
+  if (!clipboard) return
+  const items = Array.from(clipboard.items || [])
+  const imageItem = items.find((item) => item.type.startsWith('image/'))
+  const file = imageItem?.getAsFile() || Array.from(clipboard.files || []).find((f) => f.type.startsWith('image/'))
+  if (file) {
+    e.preventDefault()
+    handleQrBlob(file, '剪贴板')
+  }
+}
+
+async function pasteQrFromClipboard() {
+  error.value = ''
+  hint.value = ''
+  try {
+    if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') {
+      throw new Error('当前浏览器不支持读取剪贴板图片，请使用 Ctrl+V 直接粘贴到文本框或选择图片')
+    }
+    const items = await navigator.clipboard.read()
+    for (const item of items) {
+      const imageType = item.types.find((type) => type.startsWith('image/'))
+      if (!imageType) continue
+      const blob = await item.getType(imageType)
+      await handleQrBlob(blob, '剪贴板')
+      return
+    }
+    throw new Error('剪贴板中没有图片，请先复制光遇二维码截图')
+  } catch (e: unknown) {
+    error.value = e instanceof Error ? e.message : String(e)
+  }
+}
+
+function onDrop(e: DragEvent) {
+  const file = Array.from(e.dataTransfer?.files || []).find((f) => f.type.startsWith('image/'))
+  if (file) handleQrBlob(file, '拖拽图片')
+  else {
+    error.value = '请拖入二维码图片文件'
+  }
+}
+
+function onPickRecent(id: string) {
+  const entry = recent.value.find((item) => item.id === id)
+  if (!entry) return
+  input.value = entry.input
+  parseInput(entry.input)
+}
+
+function onRemoveRecent(id: string) {
+  recent.value = removeRecent<RecentSkykidEntry>(RECENT_KEY, recent.value, id)
+}
+
+function onClearRecent() {
+  clearRecent(RECENT_KEY)
+  recent.value = []
+}
+
+function clearAll() {
+  input.value = ''
+  profile.value = null
+  error.value = ''
+  hint.value = ''
+  setQrPreview('')
+}
+</script>
+
+<template>
+  <div class="query-panel">
+    <div class="skykid-toolbar">
+      <label class="api-switch" :title="apiLogos ? '开启：从公开 API 加载装扮图标' : '关闭：纯浏览器本地解析，不请求 API'">
+        <input v-model="apiLogos" type="checkbox" role="switch" :aria-checked="apiLogos" />
+        <span class="api-switch-track" aria-hidden="true"><span class="api-switch-thumb"></span></span>
+        <span class="api-switch-text">
+          <b>API 装扮图标</b>
+          <small>{{ apiLogos ? '已开启：额外从 API 加载装扮图标' : '已关闭：纯浏览器本地解析，不请求 API' }}</small>
+        </span>
+      </label>
+      <div v-if="apiLogos" class="api-line-wrap">
+        <span class="api-line-label">图标线路</span>
+        <LineSwitch v-model="line" />
+      </div>
+    </div>
+
+    <div class="skykid-input-box" @dragover.prevent @drop.prevent="onDrop">
+      <textarea
+        v-model="input"
+        class="skykid-textarea"
+        rows="4"
+        spellcheck="false"
+        placeholder="粘贴 https://sky.thatg.co/o=... 离线扫码链接，或直接把二维码图片粘贴到这里（Ctrl+V）"
+        @paste="onTextareaPaste"
+        @keydown.ctrl.enter.prevent="parseInput()"
+        @keydown.meta.enter.prevent="parseInput()"
+      ></textarea>
+      <div class="skykid-input-actions">
+        <button type="button" class="query-btn" :disabled="loading" @click="parseInput()">
+          <span v-if="loading" class="loading-spinner" aria-hidden="true"></span>
+          {{ loading ? '解析中…' : '🔍 本地解析' }}
+        </button>
+        <button type="button" class="paste-qr-btn" :disabled="loading" @click="pasteQrFromClipboard">
+          📋 粘贴二维码图片
+        </button>
+        <button type="button" class="ghost-btn" :disabled="loading || (!input && !profile)" @click="clearAll">
+          清空
+        </button>
+      </div>
+      <div class="skykid-paste-row">
+        <div v-if="qrPreview" class="qr-preview">
+          <img :src="qrPreview" alt="已粘贴的二维码预览" />
+          <span>已接收二维码图片（仅本地识别）</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="skykid-privacy-note">
+      🔒 关闭开关时不会发起任何网络请求：二维码识别、Base64URL 解码、LZ4 解压和身高计算全部在当前浏览器完成。
+    </p>
+
+    <RecentQueries
+      v-if="recentItems.length"
+      :items="recentItems"
+      @pick="onPickRecent"
+      @remove="onRemoveRecent"
+      @clear="onClearRecent"
+    />
+
+    <p v-if="error" class="query-error" role="alert">{{ error }}</p>
+    <p v-if="hint" class="skykid-hint" role="status" aria-live="polite">{{ hint }}</p>
+
+    <section
+      v-if="profile"
+      ref="resultRef"
+      class="result-card"
+      :class="`skykid-style-${style}`"
+    >
+      <div class="result-head">
+        <div>
+          <h2 class="result-title">🧚 光崽档案</h2>
+          <p class="result-sub">
+            离线数据 {{ profile.code }} · 装扮 {{ profile.outfits.length }} 件 ·
+            {{ apiLogos ? `API 装扮图标已开启（${line === 'cf' ? 'CF 线路' : '国内直连'}）` : '纯本地解析模式' }}
+          </p>
+        </div>
+        <div class="result-actions">
+          <StyleSwitcher v-model="style" />
+        </div>
+      </div>
+
+      <component
+        :is="styleComp"
+        :profile="profile"
+        :show-logos="apiLogos"
+        :line="line"
+      />
+
+      <p v-if="apiLogos" class="skykid-api-note">
+        装扮图标来自公开出图 API；如果图标加载失败会自动隐藏，不影响本地解析结果。
+      </p>
+      <p v-else class="skykid-local-note">
+        ✨ 当前为纯浏览器本地解析，未请求任何 API。打开顶部开关可额外加载装扮图标。
+      </p>
+    </section>
+  </div>
+</template>
