@@ -27,7 +27,7 @@ jobs:
       - name: Install
         run: yarn install --immutable
       - name: Check query and QR documentation
-        run: yarn test:query && yarn test:qrcode-doc
+        run: yarn test:query-logic && yarn test:qrcode-doc
       - name: Build
         run: yarn build
       - uses: actions/configure-pages@v5

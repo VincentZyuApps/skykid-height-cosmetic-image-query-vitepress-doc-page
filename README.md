@@ -50,7 +50,7 @@ yarn dev      # http://localhost:61216/skykid-height-cosmetic-image-query-vitepr
 查询测试使用 Node.js 22.13 或更高版本的内置 TypeScript 支持。测试覆盖自建地址、请求内容、三个国服样本和空槽识别。
 
 ```bash
-yarn test:query
+yarn test:query-logic
 yarn test:qrcode-doc
 yarn build
 yarn preview
