@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import type { Line } from '../api'
 import type { OfflineProfile } from '../../lib/offline/decoder'
 import OutfitLogo from '../OutfitLogo.vue'
 
 defineProps<{
   profile: OfflineProfile
   showLogos: boolean
-  line: Line
+  base: string
   names: Record<string, string>
 }>()
 </script>
@@ -41,7 +40,7 @@ defineProps<{
     <header class="sk-apple-head">
       <div class="sk-apple-headtext">
         <h3>装扮信息</h3>
-        <p>{{ profile.outfits.length }} 件</p>
+        <p>已穿戴 {{ profile.wornCount }} / {{ profile.outfits.length }}</p>
       </div>
     </header>
 
@@ -51,13 +50,13 @@ defineProps<{
           v-if="showLogos"
           :slot="item.slot"
           :id="item.id"
-          :line="line"
+          :base="base"
           size="large"
         />
         <span class="sk-apple-dot" aria-hidden="true"></span>
         <div class="sk-apple-info">
           <div class="sk-apple-label">{{ item.label }}</div>
-          <div v-if="names[item.slot]" class="sk-apple-name">{{ names[item.slot] }}</div>
+          <div v-if="item.empty || names[item.slot]" class="sk-apple-name">{{ item.empty ? '未穿戴' : names[item.slot] }}</div>
           <div class="sk-apple-id">ID {{ item.id }}</div>
         </div>
       </div>

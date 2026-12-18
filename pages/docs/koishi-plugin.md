@@ -24,6 +24,8 @@
 - 🎒 **装扮信息解析**：展示裤子、发型、面具、斗篷、项链、鞋子、头饰、脸饰、背饰、角饰等槽位。
 - 🖼️ **多种输出方式**：纯文本、合并转发、Puppeteer 出图、Takumi wasm 出图、远程 API 出图、QQ 官方 Bot Markdown。
 
+从 0.3.0-beta.9 起，七种输出共享扫码得到的装扮 ID。六种附加封面和 QQ Markdown 输出默认开启。普通消息直接发送图片。QQ Markdown 的本地图和封面需要 Koishi 公网托管，`qqMarkdownEmbedApiImageProxy` 控制主整图及单品图标的中转。自建部署可配置 `imageApiBaseUrl`，插件设置与网页线路彼此独立。
+
 ::: danger 关于好友码查询（API 已失效）
 插件早期支持通过 `sky.cesgao.cn` 查询一次性好友码，但该上游 API 已经不可用（G 了）。作者后续考虑将插件内 `src/services/api` 相关源代码标记为弃用、直接移除，或自建类似效果的 API 替代。
 

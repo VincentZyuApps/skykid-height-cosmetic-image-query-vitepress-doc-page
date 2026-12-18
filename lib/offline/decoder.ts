@@ -39,6 +39,7 @@ export interface OfflineOutfit {
   slot: string
   label: string
   id: string
+  empty: boolean
   detail?: Record<string, unknown>
 }
 
@@ -51,6 +52,7 @@ export interface OfflineProfile {
   currentHeight: number
   maxHeight: number
   minHeight: number
+  wornCount: number
   outfits: OfflineOutfit[]
   meta: Record<string, unknown>
   parsedAt: number
@@ -131,12 +133,13 @@ export function parseSkyOfflineUrl(rawUrl: string): OfflineProfile {
   for (const [slot, label] of OUTFIT_SLOTS) {
     const item = normalized[slot]
     if (item === undefined || item === null) continue
-    const id = extractOutfitId(item)
+    const id = normalizeOutfitId(extractOutfitId(item))
     if (!id) continue
     outfits.push({
       slot,
       label,
       id,
+      empty: isEmptyOutfit(slot, id),
       detail: typeof item === 'object' && !Array.isArray(item) ? (item as Record<string, unknown>) : undefined,
     })
   }
@@ -156,12 +159,14 @@ export function parseSkyOfflineUrl(rawUrl: string): OfflineProfile {
     maxHeight: round5(calculateHeightIndex(2.0, scaleVal)),
     minHeight: round5(calculateHeightIndex(-2.0, scaleVal)),
     outfits,
+    wornCount: outfits.filter(item => !item.empty).length,
     meta,
     parsedAt: Date.now(),
   }
 }
 
 function extractOutfitId(item: unknown): string {
+  if (Array.isArray(item)) return String(item[0] ?? '')
   if (typeof item === 'string' || typeof item === 'number') return String(item).trim()
   if (item && typeof item === 'object' && 'id' in item) {
     const id = (item as { id?: unknown }).id
@@ -210,4 +215,23 @@ function outfitArrayToDict(arr: unknown[]): Record<string, unknown> {
     if (idx < arr.length) res[k] = arr[idx]
   })
   return res
+}
+
+// 不能按 _None 后缀或图标推断，常驻光头、无面和无翼都是有效装扮。
+const emptyIds: Record<string, string> = {
+  face: '3599986885', feet: '1532093990', hat: '1470462579',
+  horn: '3680499229', neck: '3800884691', prop: '2035109393',
+}
+
+export function normalizeOutfitId(value: unknown): string {
+  if (typeof value !== 'number' && typeof value !== 'string') return ''
+  const id = String(value).trim()
+  if (!/^-?\d{1,10}$/.test(id)) return ''
+  const n = Number(id)
+  if (n < -2147483648 || n > 4294967295) return ''
+  return n === -1 ? '0' : String(n >>> 0)
+}
+
+export function isEmptyOutfit(slot: string, id: string): boolean {
+  return id === '0' || emptyIds[slot] === id
 }

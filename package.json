@@ -1,11 +1,12 @@
 {
   "name": "skykid-height-cosmetic-image-query-vitepress-doc-page",
   "private": true,
-  "version": "0.2.8-rc.2+20261216",
+  "version": "0.3.0-beta.9+20261218",
   "type": "module",
   "packageManager": "yarn@4.5.3",
   "scripts": {
     "sync:qrcode-doc": "node scripts/sync_qrcode_doc.mjs",
+    "test:query": "node --test test/query.test.mjs",
     "test:qrcode-doc": "node scripts/sync_qrcode_doc.mjs --check",
     "dev": "node scripts/sync_qrcode_doc.mjs && vitepress dev . --port 61216",
     "build": "node scripts/sync_qrcode_doc.mjs && vitepress build .",

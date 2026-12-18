@@ -1,4 +1,7 @@
-# 光遇身高与装扮 VitePress 文档站 🧚
+<p align="center">
+  <img src="./pages/public/logo.png" width="192" height="192" alt="光遇身高与装扮">
+</p>
+<h1 align="center">光遇身高与装扮 VitePress 文档站 🧚</h1>
 
 [![GitHub - FastAPI项目](https://img.shields.io/badge/GitHub-FastAPI%E9%A1%B9%E7%9B%AE-3776AB?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api) [![Gitee - FastAPI项目](https://img.shields.io/badge/Gitee-FastAPI%E9%A1%B9%E7%9B%AE-3776AB?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-draw-api)<br>
 [![GitHub - WinUI & WebUI项目](https://img.shields.io/badge/GitHub-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui) [![Gitee - WinUI & WebUI项目](https://img.shields.io/badge/Gitee-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui)<br>
@@ -18,7 +21,7 @@ VitePress 交互式文档站：光遇离线扫码链接 / 二维码本地解析�
 - 📦 **配套 Koishi 插件**: [koishi-plugin-skykid-height-cosmetic-query](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query)
 - 🖼️ **手机相册 / 本地文件选择**: 支持直接选择本地二维码截图，同时保留粘贴链接、剪贴板图片与拖拽图片输入。
 - 🔒 **默认纯浏览器本地解析**: API 开关默认关闭，二维码识别、Base64URL 解码、LZ4 解压与身高计算全部在本地完成，不上传二维码或链接。
-- 🎨 **三种结果风格**: 内置 `VitePress` / `LXGW` / `Apple` 风格即时切换，可选从公开出图 API 加载装扮图标。
+- 🎨 **三种结果风格**: 内置 `VitePress` / `LXGW` / `Apple` 风格即时切换，可选国内直连、CF 线路或自定义 FastAPI 地址，按部位与完整 ID 加载名称和图标。自定义默认值为 `http://127.0.0.1:60704`，支持反向代理路径前缀。
 
 ---
 
@@ -44,7 +47,11 @@ yarn dev      # http://localhost:61216/skykid-height-cosmetic-image-query-vitepr
 
 ## 构建 / 预览
 
+查询测试使用 Node.js 22.13 或更高版本的内置 TypeScript 支持。测试覆盖自建地址、请求内容、三个国服样本和空槽识别。
+
 ```bash
+yarn test:query
+yarn test:qrcode-doc
 yarn build
 yarn preview
 ```

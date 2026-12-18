@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import type { Line } from '../api'
 import type { OfflineProfile } from '../../lib/offline/decoder'
 import OutfitLogo from '../OutfitLogo.vue'
 
 defineProps<{
   profile: OfflineProfile
   showLogos: boolean
-  line: Line
+  base: string
   names: Record<string, string>
 }>()
 </script>
@@ -39,7 +38,7 @@ defineProps<{
     <div class="sk-lxgw-section-head">
       <span class="sk-lxgw-tag">🏷️</span>
       <h3>装扮信息</h3>
-      <span class="sk-lxgw-count">共 {{ profile.outfits.length }} 件</span>
+      <span class="sk-lxgw-count">已穿戴 {{ profile.wornCount }} / {{ profile.outfits.length }}</span>
     </div>
 
     <div v-if="profile.outfits.length" class="sk-lxgw-outfits">
@@ -48,12 +47,12 @@ defineProps<{
           v-if="showLogos"
           :slot="item.slot"
           :id="item.id"
-          :line="line"
+          :base="base"
           size="large"
         />
         <div class="sk-lxgw-outfit-info">
           <span class="sk-lxgw-label">{{ item.label }}</span>
-          <span v-if="names[item.slot]" class="sk-lxgw-name">{{ names[item.slot] }}</span>
+          <span v-if="item.empty || names[item.slot]" class="sk-lxgw-name">{{ item.empty ? '未穿戴' : names[item.slot] }}</span>
           <span class="sk-lxgw-id">ID {{ item.id }}</span>
         </div>
       </div>
