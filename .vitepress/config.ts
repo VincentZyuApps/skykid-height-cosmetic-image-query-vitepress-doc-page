@@ -67,6 +67,7 @@ export default defineConfig({
           { text: '📖 API 接口文档', link: '/docs/api' },
           { text: '🌌 生态项目', link: '/docs/ecosystem' },
           { text: '🤖 Koishi 插件手册', link: '/docs/koishi-plugin' },
+          { text: '🤖 使用 QQ Bot', link: '/docs/qqbot' },
         ],
       },
       {
@@ -106,6 +107,7 @@ export default defineConfig({
             { text: '📖 API 接口文档', link: '/docs/api' },
             { text: '🌌 生态项目', link: '/docs/ecosystem' },
             { text: '🤖 Koishi 插件手册', link: '/docs/koishi-plugin' },
+            { text: '🤖 使用 QQ Bot', link: '/docs/qqbot' },
           ],
         },
         {
