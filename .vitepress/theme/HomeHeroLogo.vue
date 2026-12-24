@@ -33,13 +33,13 @@ const menuGroups = [
     {
       label: 'GitHub · WinUI & WebUI 项目',
       sub: '模型查看器源码与更新',
-      href: 'https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui',
+      href: 'https://github.com/that-sky-project/ThatSkyModelViewerWinuiAndWebui',
       platform: 'github',
     },
     {
       label: 'Gitee · WinUI & WebUI 项目',
       sub: '模型查看器国内镜像',
-      href: 'https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui',
+      href: 'https://gitee.com/vincent-zyu/ThatSkyModelViewerWinuiAndWebui',
       platform: 'gitee',
     },
   ],
