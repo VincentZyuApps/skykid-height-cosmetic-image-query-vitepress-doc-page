@@ -5,7 +5,7 @@
 | 项目 | 作用 | 仓库 |
 | :--- | :--- | :--- |
 | 🌌 **FastAPI 出图服务套件** | 提供身高装扮出图、装扮缩略图与名称解析 API | [GitHub](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api) / [Gitee](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-draw-api) |
-| 🔭 **WinUI & WebUI 模型查看器** | 桌面端与网页端的角色模型 / 装扮预览工具 | [GitHub](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui) / [Gitee](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui) |
+| 🔭 **WinUI & WebUI 模型查看器** | 桌面端与网页端的角色模型 / 装扮预览工具 | [GitHub](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui) / [Gitee](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui) |
 | 🤖 **Koishi 插件** | 在 QQ 机器人中查询身高与装扮 | [GitHub](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query) / [Gitee](https://gitee.com/vincent-zyu/koishi-plugin-skykid-height-cosmetic-query) |
 | 📚 **VitePress 文档页** | 本站：离线扫码解析、教程与 API 文档 | [GitHub](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page) / [Gitee](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page) |
 
@@ -35,11 +35,11 @@
 
 ## 🔭 WinUI & WebUI 模型查看器
 
-项目地址：[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white&style=flat-square)](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui) · [![Gitee](https://img.shields.io/badge/Gitee-C71D23?logo=gitee&logoColor=white&style=flat-square)](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui)
+项目地址：[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white&style=flat-square)](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui) · [![Gitee](https://img.shields.io/badge/Gitee-C71D23?logo=gitee&logoColor=white&style=flat-square)](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui)
 
 **技术栈：** ![C#](https://img.shields.io/badge/C%23-.NET%2010-512BD4?logo=dotnet&logoColor=white&style=flat-square) ![WinUI](https://img.shields.io/badge/WinUI-3-0078D4?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI0YyNTAyMiIgZD0iTTEgMWgxMHYxMEgxeiIvPjxwYXRoIGZpbGw9IiM3RkJBMDAiIGQ9Ik0xMyAxaDEwdjEwSDEzeiIvPjxwYXRoIGZpbGw9IiMwMEE0RUYiIGQ9Ik0xIDEzaDEwdjEwSDF6Ii8+PHBhdGggZmlsbD0iI0ZGQjkwMCIgZD0iTTEzIDEzaDEwdjEwSDEzeiIvPjwvc3ZnPg%3D%3D&style=flat-square) ![Three.js](https://img.shields.io/badge/Three.js-r185-000000?logo=threedotjs&logoColor=white&style=flat-square) ![WebGL](https://img.shields.io/badge/WebGL-2.0-990000?logo=webgl&logoColor=white&style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white&style=flat-square) ![Vite](https://img.shields.io/badge/Vite-8.2-646CFF?logo=vite&logoColor=white&style=flat-square)
 
-`SkyModelViewerWinuiAndWebui` 提供 Windows 桌面端（WinUI 3）与网页端（WebUI）两套界面，用于查看光遇角色模型、装扮与身高效果，并保持双端界面一致。可在 [Releases](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui/releases) 下载最新安装包或压缩包，也可以直接访问在线 WebUI 体验。
+`SkyModelViewerWinuiAndWebui` 提供 Windows 桌面端（WinUI 3）与网页端（WebUI）两套界面，用于查看光遇角色模型、装扮与身高效果，并保持双端界面一致。可在 [Releases](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui/releases) 下载最新安装包或压缩包，也可以直接访问在线 WebUI 体验。
 
 ![WinUI & WebUI 模型查看器预览：彩虹斗篷三栏对比](/ecosystem/model-viewer.png)
 
@@ -68,6 +68,6 @@
 如果发现装扮中文翻译、Logo / 装扮图标显示不准确或错误，或新物品还没来得及更新，以及其他使用问题，欢迎提交 Issue 或 Pull Request：
 
 - [FastAPI 出图服务套件 Issues](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api/issues) / [Pull Requests](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api/pulls)
-- [WinUI & WebUI 模型查看器 Issues](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui/issues) / [Pull Requests](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui/pulls)
+- [WinUI & WebUI 模型查看器 Issues](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui/issues) / [Pull Requests](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui/pulls)
 - [Koishi 插件 Issues](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query/issues) / [Pull Requests](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query/pulls)
 - [VitePress 文档页 Issues](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page/issues) / [Pull Requests](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page/pulls)
