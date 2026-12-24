@@ -1576,12 +1576,13 @@ html.dark .logo-link:hover::before {
   flex: 0 0 auto;
   border-radius: 24px;
   line-height: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease;
 }
 
 .qqbot-avatar-link:hover {
-  transform: translateY(-3px) rotate(-1deg);
-  box-shadow: 0 16px 32px -16px var(--vp-c-brand-1);
+  transform: translateY(-4px) rotate(-1deg) scale(1.03);
+  box-shadow: 0 18px 36px -16px var(--vp-c-brand-1);
+  filter: saturate(1.06);
 }
 
 .qqbot-avatar {
@@ -1592,6 +1593,11 @@ html.dark .logo-link:hover::before {
   border: 4px solid var(--vp-c-bg-elv);
   border-radius: 24px;
   box-shadow: 0 8px 24px -12px rgba(23, 32, 68, 0.55);
+  transition: border-color 0.28s ease;
+}
+
+.qqbot-avatar-link:hover .qqbot-avatar {
+  border-color: var(--vp-c-brand-soft);
 }
 
 .qqbot-avatar-legacy-link {
@@ -1602,12 +1608,12 @@ html.dark .logo-link:hover::before {
   font-size: 11px;
   line-height: 1.2;
   text-decoration: none !important;
-  transition: color 0.18s ease, transform 0.18s ease;
+  transition: color 0.22s ease, transform 0.22s ease;
 }
 
 .qqbot-avatar-legacy-link:hover {
   color: var(--vp-c-brand-1) !important;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .qqbot-avatar-legacy {
@@ -1618,6 +1624,12 @@ html.dark .logo-link:hover::before {
   border: 2px solid var(--vp-c-bg-elv);
   border-radius: 14px;
   box-shadow: 0 4px 12px -8px rgba(23, 32, 68, 0.55);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.qqbot-avatar-legacy-link:hover .qqbot-avatar-legacy {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 8px 18px -10px var(--vp-c-brand-1);
 }
 
 .qqbot-copy {
@@ -1718,6 +1730,20 @@ html.dark .logo-link:hover::before {
   border-radius: 8px;
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-text-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qqbot-avatar-link,
+  .qqbot-avatar,
+  .qqbot-avatar-legacy-link,
+  .qqbot-avatar-legacy {
+    transition-duration: 0.01ms;
+  }
+
+  .qqbot-avatar-link:hover,
+  .qqbot-avatar-legacy-link:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 640px) {
