@@ -32,7 +32,7 @@ hero:
       text: 🤖 使用 QQ Bot
       link: /docs/qqbot
     - theme: alt
-      text: 👥 QQ 群
+      text: 💬 QQ 群交流反馈
       link: /docs/qq-group
 
 features:
